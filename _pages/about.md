@@ -126,7 +126,7 @@ Journal of Real-Time Image Processing 2023 \\
 # Awards
 <span class='anchor' id='Awards'></span>
 
-- **Google PhD Fellowship (Machine Learning and ML Foundations)**, Google, 2026.
+- **Google PhD Fellowship (Machine Learning and ML Foundations)**, 2026.
 - **JST SPRING Fellowship**, Japan Science and Technology Agency (JST), 2025.
 - **Postgraduate Scholarship**, National Taiwan University, 2024, 2025.
 
