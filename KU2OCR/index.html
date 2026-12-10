@@ -125,15 +125,16 @@
         <div class="content has-text-justified" style="margin-bottom: 6rem;">
           <br>
           <p>
-            Kuzushiji was a widely used cursive writing system in pre-modern Japan.
-            Due to simplification and glyph variation, most modern Japanese readers cannot read Kuzushiji characters.
-            Consequently, recent studies have developed optical character recognition (OCR) systems for Kuzushiji.
-            Despite recent progress, Kuzushiji character recognition (KCR) in Japanese historical documents remains challenging because of seal-character overlap and complex layouts, which interfere with character recognition and hinder accurate reconstruction of the reading order.
-            To address these challenges, we propose a multi-stage KCR framework comprising character detection, cropping, classification, ordering, and large language model (LLM)-based post-OCR correction.
-            Specifically, we employ a synthetic data augmentation strategy to improve character detection robustness against seal interference and introduce an adaptive column clustering algorithm to reconstruct the reading order.
-            Finally, we leverage the contextual capabilities of the LLM to correct OCR errors.
-            In addition, we correct annotation omissions, reconstruct the benchmark dataset, and introduce a synthetic test set with simulated seal interference and an out-of-domain (OOD) test set for evaluation.
-            Compared with the conventional character-level OCR baseline, our framework achieves relative CER reductions of 43.48%, 46.02%, and 39.11% on the real, synthetic, and OOD test sets, respectively. 
+            Optical character recognition (OCR) can transcribe Kuzushiji, a cursive form of Japanese writing used in historical books, into machine-readable text.
+            Training on more data can improve OCR accuracy, but differences in annotation granularity make it difficult to combine publicly available Kuzushiji OCR datasets for training.
+            We present KU²OCR, a character-based OCR system for historical pages that uses character- and line-level annotations from three datasets.
+            To derive character-level supervision from annotated lines, we train a region score network (RSN) to locate candidate characters. 
+            When the number of detected boxes matches the number of characters in the reference transcription, we align the boxes with the transcribed characters in sequence and discard unreliable alignments.
+            This procedure obtains 542,905 pseudo-labeled character patches for fine-tuning the classifier and 1,244 page crops for fine-tuning the detector.
+            At inference time, a training-free algorithm uses bounding-box geometry to identify text blocks, group characters into columns within each block, and determine the reading order of the recognized characters.
+            Given ground-truth character boxes, the algorithm achieved a mean reading-order character error rate (CER) of 1.93% across our five folds, compared with 3.06% for Adaptive Column Clustering (AdaCC).
+            On the 2,053-page National Diet Library (NDL) test set, fine-tuning reduced the end-to-end CER of KU²OCR from 52.30% to 46.69%. NDLkotenOCR-Lite achieved a CER of 62.61% on the same test set.
+            On the same CPU, the fine-tuned system averaged 722.08 ms per page, a 25.68% reduction in latency relative to NDLkotenOCR-Lite, which averaged 971.52 ms per page.
         </div>
         <section class="ocr-demo" aria-labelledby="demo-title">
           <h2 class="title is-3" id="demo-title">Application Demo</h2>
