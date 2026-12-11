@@ -146,16 +146,20 @@
             <div id="example-buttons" role="group" aria-label="Choose an example"></div>
           </div>
           <div class="demo-card">
+            <div class="demo-comparison" id="example-comparison">
+              <img id="example-original" alt="" draggable="false">
+              <img id="example-reconstruction" alt="" draggable="false">
             <div class="demo-labels">
               <span>Original image</span>
               <span>Text reconstruction</span>
             </div>
-            <div class="demo-comparison" id="example-comparison">
-              <img id="example-original" alt="" draggable="false">
-              <img id="example-reconstruction" alt="" draggable="false">
               <input id="example-slider" type="range" min="0" max="100" value="50"
                      aria-label="Original image visible" aria-controls="example-comparison">
-              <span class="demo-divider" aria-hidden="true"><span>‹ ›</span></span>
+              <span class="demo-divider" aria-hidden="true"><span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 5-4 7 4 7m6-14 4 7-4 7" />
+                </svg>
+              </span></span>
             </div>
             <div class="demo-output">
               <h3>OCR output</h3>
@@ -259,7 +263,11 @@
     <h2 class="title">BibTeX</h2>
     <strong>If you find our paper useful in your research, please consider citing:</strong>
   <pre><code>
-    @article{
+    @article{ju2026multistage,
+      title={A Multi-Stage Framework for Kuzushiji Character Recognition in Japanese Historical Documents},
+      author={Ju, Rui-Yang and Yamashita, Kohei and Kameko, Hirotaka and Mori, Shinsuke},
+      journal={arXiv preprint arXiv:2602.19086},
+      year={2026}
     }
   </code></pre>
   </div>

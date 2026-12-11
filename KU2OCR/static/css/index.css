@@ -1,5 +1,5 @@
 body {
-  font-family: 'Jost', sans-serif;
+  font-family: 'Noto Sans', sans-serif;
 }
 
 .background-img {
@@ -31,7 +31,7 @@ body {
 }
 
 .teaser {
-  font-family: 'Jost', sans-serif;
+  font-family: 'Noto Sans', sans-serif;
 }
 
 .navbar-inner {
@@ -58,12 +58,12 @@ body {
 }
 
 .publication-title {
-  font-family: 'Jost', sans-serif;
+  font-family: 'Noto Sans', sans-serif;
   font-weight: 500;
 }
 
 .publication-authors {
-    font-family: 'Jost', sans-serif;
+    font-family: 'Noto Sans', sans-serif;
 }
 
 .publication-venue {
@@ -82,7 +82,7 @@ body {
 }
 
 .publication-authors a {
-   color: hsl(204, 86%, 53%) !important;
+   color: #000 !important;
 }
 
 .publication-authors a:hover {
@@ -358,7 +358,7 @@ body {
 }
 .demo-picker {
   margin-bottom: .5rem;
-  color: #475569;
+  color: #000;
   font-size: .9rem;
 }
 #example-buttons {
@@ -378,32 +378,41 @@ body {
   content: "";
   width: .75rem;
   height: .75rem;
-  border: 1.5px solid #64748b;
+  border: 1.5px solid #000;
   border-radius: 50%;
 }
 #example-buttons button[aria-pressed="true"]::before {
-  background: #245777;
-  border-color: #245777;
+  background: #000;
+  border-color: #000;
 }
 #example-buttons button:focus-visible {
-  outline: 2px solid #245777;
+  outline: 2px solid #000;
   outline-offset: -3px;
 }
 .demo-card {
   overflow: hidden;
-  border: 1px solid #ccd2d6;
-  border-radius: .65rem;
+  border: 0;
+  border-radius: 0;
   text-align: left;
 }
 .demo-labels, .demo-output h3 {
   font-size: .95rem;
   font-weight: 600;
-  color: #32424e;
+  color: #000;
 }
 .demo-labels {
-  padding: .65rem 1rem;
-  background: #f6f8f9;
-  border-bottom: 1px solid #ccd2d6;
+  position: absolute;
+  inset: auto 10px 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+.demo-labels span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.2;
 }
 .demo-comparison {
   --split: 50%;
@@ -440,8 +449,7 @@ body {
   bottom: 0;
   width: 2px;
   transform: translateX(-50%);
-  background: white;
-  box-shadow: 0 0 3px #293e51;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .8), rgba(255, 255, 255, .2));
   pointer-events: none;
 }
 .demo-divider span {
@@ -451,21 +459,24 @@ body {
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border: 2px solid white;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: #245777;
-  color: white;
-  font: bold 1.3rem/1 sans-serif;
-  white-space: pre;
+  background: rgba(255, 255, 255, .6);
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 5px rgba(255, 255, 255, .8), 0 0 10px rgba(0, 0, 0, .2);
+  color: #fff;
 }
 #example-slider:focus-visible + .demo-divider span {
-  outline: 3px solid #1677bb;
+  outline: 3px solid #000;
   outline-offset: 2px;
 }
+.demo-divider svg {
+  width: 24px;
+  height: 24px;
+}
 .demo-output {
-  border-top: 1px solid #ccd2d6;
+  border-top: 1px solid #ddd;
   padding: 1rem;
 }
 .demo-output pre {
@@ -476,4 +487,20 @@ body {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font: 1rem/1.8 "Noto Serif CJK JP", "Yu Mincho", serif;
+}
+
+/* Keep the page typography and controls neutral. */
+body, .title, .subtitle, .content, strong, pre, code,
+a, a:hover, a:focus, .publication-venue, .publication-awards {
+  color: #000;
+}
+.publication-links .button.is-dark {
+  background: #000;
+  color: #fff;
+}
+.publication-links .button.is-dark:hover {
+  background: #222;
+}
+.demo-output pre {
+  background: #f5f5f5;
 }
