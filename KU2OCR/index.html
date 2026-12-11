@@ -40,6 +40,7 @@
   <script src="./static/js/index.js"></script>
   <script defer src="./static/js/examples.js"></script>
   <script defer src="./static/js/example-viewer.js"></script>
+  <script defer src="./static/js/reading-order-viewer.js"></script>
 </head>
 <body>
 
@@ -166,6 +167,31 @@
               <pre id="example-output" lang="ja" tabindex="0" role="region" aria-label="OCR output"></pre>
             </div>
           </div>
+        </section>
+        <section class="ocr-demo reading-order-demo" aria-labelledby="reading-order-title">
+          <h2 class="title is-3" id="reading-order-title">Reading-Order Prediction Demo</h2>
+          <div class="demo-picker">
+            <span id="reading-order-number" aria-live="polite"></span>
+            <div id="reading-order-buttons" role="group" aria-label="Choose a reading-order example"></div>
+          </div>
+          <div class="reading-order-scroll" tabindex="0" role="region" aria-label="Reading-order comparison, scroll horizontally on small screens">
+            <div class="reading-order-comparison">
+              <div class="reading-order-labels">
+                <span>Reference reading order</span>
+                <span>Deep-AR</span>
+                <span>Simple Rules</span>
+              </div>
+              <div class="reading-order-labels reading-order-labels-second">
+                <span>Adaptive-Rules</span>
+                <span>AdaCC</span>
+                <span>Ours</span>
+              </div>
+              <video id="reading-order-video" autoplay muted loop playsinline preload="auto"
+                     aria-label="Synchronized reading-order predictions for all six methods"></video>
+            </div>
+          </div>
+          <p id="reading-order-status" role="status" hidden></p>
+          <button id="reading-order-play" class="button is-small" type="button">Pause</button>
         </section>
         <h2 class="title is-3">Base Model Training Pipeline</h2>
         <div class="content has-text-justified" style="margin-bottom: 6rem;">
