@@ -81,10 +81,6 @@ body {
 .publication-authors {
 }
 
-.publication-authors a {
-   color: #000 !important;
-}
-
 .publication-authors a:hover {
     text-decoration: underline;
 }
@@ -491,8 +487,15 @@ body {
 
 /* Keep the page typography and controls neutral. */
 body, .title, .subtitle, .content, strong, pre, code,
-a, a:hover, a:focus, .publication-venue, .publication-awards {
+.publication-venue, .publication-awards {
   color: #000;
+}
+a {
+  color: #3273dc;
+}
+a:hover, a:focus {
+  color: #363636;
+  text-decoration: underline;
 }
 .publication-links .button.is-dark {
   background: #000;
