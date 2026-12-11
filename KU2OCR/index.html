@@ -8,20 +8,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KU²OCR</title>
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
         rel="stylesheet">
 
@@ -82,7 +68,7 @@
             <div class="publication-links">
               <!-- PDF Link. -->
               <span class="link-block">
-                <a href="pdf\main.pdf"
+                <a href="pdf/main.pdf"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -108,7 +94,7 @@
                       <i class="fab fa-github"></i>
                   </span>
                   <span>Code</span>
-                  </a>
+                </a>
               </span>
             </div>
 
@@ -139,6 +125,7 @@
             Given ground-truth character boxes, the algorithm achieved a mean reading-order character error rate (CER) of 1.93% across our five folds, compared with 3.06% for Adaptive Column Clustering (AdaCC).
             On the 2,053-page National Diet Library (NDL) test set, fine-tuning reduced the end-to-end CER of KU²OCR from 52.30% to 46.69%. NDLkotenOCR-Lite achieved a CER of 62.61% on the same test set.
             On the same CPU, the fine-tuned system averaged 722.08 ms per page, a 25.68% reduction in latency relative to NDLkotenOCR-Lite, which averaged 971.52 ms per page.
+          </p>
         </div>
         <section class="ocr-demo" aria-labelledby="demo-title">
           <h2 class="title is-3" id="demo-title">Kuzushiji OCR Demo</h2>
@@ -150,10 +137,10 @@
             <div class="demo-comparison" id="example-comparison">
               <img id="example-original" alt="" draggable="false">
               <img id="example-reconstruction" alt="" draggable="false">
-            <div class="demo-labels">
-              <span>Original image</span>
-              <span>Text reconstruction</span>
-            </div>
+              <div class="demo-labels">
+                <span>Original image</span>
+                <span>Text reconstruction</span>
+              </div>
               <input id="example-slider" type="range" min="0" max="100" value="50"
                      aria-label="Original image visible" aria-controls="example-comparison">
               <span class="demo-divider" aria-hidden="true"><span>
@@ -174,7 +161,7 @@
             <span id="reading-order-number" aria-live="polite"></span>
             <div id="reading-order-buttons" role="group" aria-label="Choose a reading-order example"></div>
           </div>
-          <div class="reading-order-scroll" tabindex="0" role="region" aria-label="Reading-order comparison, scroll horizontally on small screens">
+          <div class="reading-order-scroll" tabindex="0" role="region" aria-label="Reading-order comparison across six methods">
             <div class="reading-order-comparison">
               <div class="reading-order-labels">
                 <span>Reference reading order</span>
@@ -195,13 +182,13 @@
         </section>
         <h2 class="title is-3">Base Model Training Pipeline</h2>
         <div class="content has-text-justified" style="margin-bottom: 6rem;">
-          <img src="./images/fig_pipeline.png" style="display:block; margin:0 auto; width:100%">
+          <img src="./images/fig_pipeline.png" alt="Base Model Training Pipeline" style="display:block; margin:0 auto; width:100%">
           <br>
           <p>
             Component selection and base model training for KU²OCR.
             We compared candidate detectors and classifiers across five book-disjoint folds of the CODH dataset and further evaluated the classifiers on the HI dataset.
             We trained the selected detector on all CODH pages and the selected classifier on character patches from both the CODH and HI datasets.
-            For reading-order algorithm, we compared training-based and training-free methods across the same five folds using ground-truth character bounding boxes.
+            For the reading-order algorithm, we compared training-based and training-free methods across the same five folds using ground-truth character bounding boxes.
           </p>
         </div>
       </div>
@@ -211,14 +198,14 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Region Score Network Training Pipeline</h2>
         <div class="content has-text-justified" style="margin-bottom: 6rem;">
-          <img src="./images/fig_region_train.png" style="display:block; margin:0 auto; width:100%">
+          <img src="./images/fig_region_train.png" alt="Region Score Network Training Pipeline" style="display:block; margin:0 auto; width:100%">
           <br>
           <p>
             Two-stage training of the Region Score Network.
             (a) Supervised initialization with Gaussian target heatmaps derived from CODH character annotations.
             (b) Pseudo-labeling and fine-tuning.
             Watershed segmentation extracts candidate character boxes from predicted region score maps of NDL text-line crops.
-            For lines satisfying $n_p=n_g>0$, we map the boxes back to page coordinates to generate character-level pseudo-labels.
+            For lines satisfying <i>n</i><sub>p</sub> = <i>n</i><sub>g</sub> &gt; 0, we map the boxes back to page coordinates to generate character-level pseudo-labels.
             We fine-tune the network using the resulting Gaussian heatmaps and CODH data replay.
           </p>
         </div>
@@ -227,9 +214,9 @@
 
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
-        <h2 class="title is-3">Resgion Score Network Inference Pipeline</h2>
+        <h2 class="title is-3">Region Score Network Inference Pipeline</h2>
         <div class="content has-text-justified">
-          <img src="./images/fig_region_infer.png" style="display:block; margin:0 auto; width:100%">
+          <img src="./images/fig_region_infer.png" alt="Region Score Network Inference Pipeline" style="display:block; margin:0 auto; width:100%">
           <br>
           <p>
             Character-level pseudo-label generation from NDL line-level annotations.
