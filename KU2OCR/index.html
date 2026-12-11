@@ -167,13 +167,15 @@
             </div>
           </div>
         </section>
-        <h2 class="title is-3">Pipeline</h2>
+        <h2 class="title is-3">Base Model Training Pipeline</h2>
         <div class="content has-text-justified" style="margin-bottom: 6rem;">
           <img src="./images/fig_pipeline.png" style="display:block; margin:0 auto; width:100%">
           <br>
           <p>
-            Conventional pipeline (blue flow) and the proposed pipeline (red flow) for seal-interfered Japanese historical document images. 
-            Dashed arrows indicate additional processes performed in parallel with character detection without affecting the detection results.
+            Component selection and base model training for KU²OCR.
+            We compared candidate detectors and classifiers across five book-disjoint folds of the CODH dataset and further evaluated the classifiers on the HI dataset.
+            We trained the selected detector on all CODH pages and the selected classifier on character patches from both the CODH and HI datasets.
+            For reading-order algorithm, we compared training-based and training-free methods across the same five folds using ground-truth character bounding boxes.
           </p>
         </div>
       </div>
