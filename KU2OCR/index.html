@@ -184,8 +184,8 @@
           <p>
             Component selection and base model training for KU²OCR.
             We compared candidate detectors and classifiers across five book-disjoint folds of the CODH dataset and further evaluated the classifiers on the HI dataset.
-            We trained the selected detector on all CODH pages and the selected classifier on character patches from both the CODH and HI datasets.
-            For the reading-order algorithm, we compared training-based and training-free methods across the same five folds using ground-truth character bounding boxes.
+            We trained the selected detector on all 5,409 CODH pages and the selected classifier on character patches from both the CODH and HI datasets.
+            For the reading-order algorithm, we compared training-based and training-free methods across the five folds using ground-truth character bounding boxes.
           </p>
         </div>
       </div>
@@ -198,12 +198,13 @@
           <img src="./images/fig_region_train.png" alt="Region Score Network Training Pipeline" style="display:block; margin:0 auto; width:100%">
           <br>
           <p>
-            Two-stage training of the Region Score Network.
-            (a) Supervised initialization with Gaussian target heatmaps derived from CODH character annotations.
-            (b) Pseudo-labeling and fine-tuning.
-            Watershed segmentation extracts candidate character boxes from predicted region score maps of NDL text-line crops.
-            For lines satisfying <i>n</i><sub>p</sub> = <i>n</i><sub>g</sub> &gt; 0, we map the boxes back to page coordinates to generate character-level pseudo-labels.
-            We fine-tune the network using the resulting Gaussian heatmaps and CODH data replay.
+            Two-stage training of the RSN.
+            (a) Supervised initialization using Gaussian target heatmaps derived from CODH character annotations.
+            (b) Character-level pseudo-label generation from NDL text-line crops through character localization, count matching, and quality filtering, followed by RSN fine-tuning with CODH data replay.
+            <span style="color: green;">Green</span> arrows indicate data processing,
+            <span style="color: red;">red</span> dashed arrows indicate training supervision,
+            <strong>black</strong> arrows indicate weight initialization, and
+            <span style="color: blue;">blue</span> arrows indicate pseudo-label generation.
           </p>
         </div>
       </div>
@@ -217,7 +218,7 @@
           <br>
           <p>
             Character-level pseudo-label generation from NDL line-level annotations.
-            The fine-tuned RSN predicts region score maps for each text-line crop of the page.
+            The fine-tuned RSN predicts a region score map for each text-line crop of the page.
             Watershed segmentation, count matching, transcription alignment, and quality filtering yield pseudo-labeled training data for character detection and classification.
           </p>
         </div>
