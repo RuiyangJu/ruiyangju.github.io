@@ -114,16 +114,14 @@
         <div class="content has-text-justified" style="margin-bottom: 6rem;">
           <br>
           <p>
-            Optical character recognition (OCR) can transcribe Kuzushiji, a cursive form of Japanese writing used in historical books, into machine-readable text.
-            Training on more data can improve OCR accuracy, but differences in annotation granularity make it difficult to combine publicly available Kuzushiji OCR datasets for training.
-            We present KU²OCR, a character-based OCR system for historical pages that uses character- and line-level annotations from three datasets.
-            To derive character-level supervision from annotated lines, we train a region score network (RSN) to locate candidate characters. 
-            When the number of detected boxes matches the number of characters in the reference transcription, we align the boxes with the transcribed characters in sequence and discard unreliable alignments.
-            This procedure obtains 542,905 pseudo-labeled character patches for fine-tuning the classifier and 1,244 page crops for fine-tuning the detector.
-            At inference time, a training-free algorithm uses bounding-box geometry to identify text blocks, group characters into columns within each block, and determine the reading order of the recognized characters.
-            Given ground-truth character boxes, the algorithm achieved a mean reading-order character error rate (CER) of 1.93% across our five folds, compared with 3.06% for Adaptive Column Clustering (AdaCC).
-            On the 2,053-page National Diet Library (NDL) test set, fine-tuning reduced the end-to-end CER of KU²OCR from 52.30% to 46.69%. NDLkotenOCR-Lite achieved a CER of 62.61% on the same test set.
-            On the same CPU, the fine-tuned system averaged 722.08 ms per page, a 25.68% reduction in latency relative to NDLkotenOCR-Lite, which averaged 971.52 ms per page.
+            Optical character recognition (OCR) can transcribe Kuzushiji, the cursive forms of Japanese writing found in historical books, into machine-readable text.
+            Differences in annotation granularity hinder the joint use of publicly available Kuzushiji OCR datasets for training.
+            This work presents KU²OCR, a Kuzushiji OCR system trained using character- and line-level annotations from different datasets.
+            To leverage line-level annotations, character-level pseudo-labels are generated through character localization using a region score network, count matching, transcription alignment, and quality filtering.
+            The proposed training-free algorithm predicts reading order through geometry-based text block segmentation and column clustering.
+            Given ground-truth character bounding boxes, this algorithm achieved a mean reading-order character error rate (CER) of 1.93% across five folds, compared with 3.06% for Adaptive Column Clustering (AdaCC).
+            On the National Diet Library (NDL) test set, fine-tuning reduced the end-to-end CER of KU²OCR from 52.30% to 46.69%, compared with 62.61% for NDLkotenOCR-Lite and 52.37% for Honkoku-OCR.
+            On the same CPU, fine-tuned KU²OCR achieved an average inference latency of 722.08 ms per page, compared with 971.52 ms for NDLkotenOCR-Lite and 42,947.06 ms for Honkoku-OCR.
           </p>
         </div>
         <section class="ocr-demo" aria-labelledby="demo-title">
